@@ -333,14 +333,11 @@ function EnumControl({
   const selected = String(value ?? '') || EMPTY_SELECT_VALUE
   const change = (next: string) => onChange(next === EMPTY_SELECT_VALUE ? '' : next)
 
-  const label = (option: string) =>
-    option
-      ? (optionLabels?.[option] ?? prettyName(option))
-      : schemaKey === 'display.personality'
-        ? c.none
-        : schemaKey === 'memory.provider'
-          ? c.builtinOnly
-          : c.noneParen
+  const emptyLabel = () =>
+    optionLabels?.[''] ??
+    (schemaKey === 'display.personality' ? c.none : schemaKey === 'memory.provider' ? c.builtinOnly : c.noneParen)
+
+  const label = (option: string) => (option ? (optionLabels?.[option] ?? prettyName(option)) : emptyLabel())
 
   if (segmented) {
     return (
