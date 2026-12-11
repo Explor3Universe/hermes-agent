@@ -1230,6 +1230,7 @@
     "composer.wakeWordHint",
     "composer.wakeWordLabel",
     "composer.wakeWordListening",
+    "composer.wakeWordNotSaved",
     "composer.wakeWordOff",
     "composer.wakeWordPausedVoice",
     "composer.wakeWordPhraseTaken",
